@@ -1,0 +1,15 @@
+{
+  "short_name": "PropConnect",
+  "name": "PropConnect Saudi",
+  "icons": [
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#006C35",
+  "background_color": "#ffffff"
+}

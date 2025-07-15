@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom font for Arabic text */
+.arabic {
+  font-family: 'Noto Kufi Arabic', 'Dubai', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #006C35;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #005028;
+}
+
+/* Custom utilities */
+@layer utilities {
+  .gradient-saudi {
+    background: linear-gradient(135deg, #006C35 0%, #00A6E0 100%);
+  }
+}
