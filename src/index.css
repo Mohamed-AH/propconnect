@@ -1,34 +1,220 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+/* Saudi Arabia-Inspired Typography */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Custom font for Arabic text */
-.arabic {
-  font-family: 'Noto Kufi Arabic', 'Dubai', sans-serif;
+@layer base {
+  /* Root variables for consistent theming */
+  :root {
+    --desert-sand: #E7DCC8;
+    --desert-amber: #D97706;
+    --saudi-teal: #0F766E;
+    --saudi-burgundy: #881337;
+    --saudi-gold: #CA8A04;
+    --night-sky: #0C1E3A;
+  }
+
+  /* Body defaults - warm, luxurious base */
+  body {
+    @apply font-body text-night-sky bg-desert-sand;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Elegant heading hierarchy inspired by Arabic calligraphy */
+  h1, h2, h3 {
+    @apply font-display;
+    font-feature-settings: 'ss01' 1, 'ss02' 1;
+  }
+
+  h1 {
+    @apply text-5xl md:text-7xl font-bold tracking-tight;
+    line-height: 1.1;
+  }
+
+  h2 {
+    @apply text-4xl md:text-6xl font-bold tracking-tight;
+    line-height: 1.15;
+  }
+
+  h3 {
+    @apply text-3xl md:text-5xl font-bold;
+    line-height: 1.2;
+  }
 }
 
-/* Custom scrollbar */
+@layer components {
+  /* Arabic text styling */
+  .arabic {
+    @apply font-arabic;
+    direction: rtl;
+    font-feature-settings: 'ss01' 1;
+  }
+
+  /* Geometric pattern overlay - inspired by Islamic architecture */
+  .pattern-overlay {
+    position: relative;
+  }
+
+  .pattern-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(202, 138, 4, 0.03) 35px, rgba(202, 138, 4, 0.03) 70px),
+      repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(15, 118, 110, 0.02) 35px, rgba(15, 118, 110, 0.02) 70px);
+    pointer-events: none;
+  }
+
+  /* Mashrabiya (lattice) inspired border */
+  .mashrabiya-border {
+    border: 2px solid;
+    border-image: repeating-linear-gradient(
+      90deg,
+      var(--saudi-gold) 0px,
+      var(--saudi-gold) 10px,
+      transparent 10px,
+      transparent 20px
+    ) 2;
+  }
+
+  /* Luxury card with depth */
+  .luxury-card {
+    @apply bg-white/90 backdrop-blur-md rounded-2xl shadow-xl;
+    border: 1px solid rgba(202, 138, 4, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .luxury-card:hover {
+    @apply shadow-2xl;
+    transform: translateY(-8px);
+    border-color: rgba(202, 138, 4, 0.3);
+  }
+
+  /* Desert shimmer effect - like heat waves */
+  .desert-shimmer {
+    background: linear-gradient(
+      120deg,
+      transparent 0%,
+      transparent 40%,
+      rgba(234, 179, 8, 0.3) 50%,
+      transparent 60%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  /* Gold accent glow */
+  .gold-glow {
+    text-shadow: 0 0 20px rgba(202, 138, 4, 0.3);
+  }
+
+  /* Smooth reveal animation */
+  .reveal-on-scroll {
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+  }
+
+  /* Staggered animations for lists */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+}
+
+@layer utilities {
+  /* Custom gradient utilities */
+  .gradient-saudi {
+    background: linear-gradient(135deg, var(--saudi-teal) 0%, var(--saudi-burgundy) 50%, var(--saudi-gold) 100%);
+  }
+
+  .gradient-desert {
+    background: linear-gradient(135deg, var(--desert-sand) 0%, #C9A86A 50%, var(--desert-amber) 100%);
+  }
+
+  .gradient-night {
+    background: linear-gradient(180deg, var(--night-sky) 0%, #1E3A5F 100%);
+  }
+
+  /* Text gradient effect */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #EAB308 0%, #CA8A04 50%, #92400E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-teal {
+    background: linear-gradient(135deg, #14B8A6 0%, #0F766E 50%, #115E59 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Heritage-inspired decorative elements */
+  .decorative-line {
+    position: relative;
+  }
+
+  .decorative-line::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--saudi-gold), transparent);
+  }
+}
+
+/* Luxurious custom scrollbar - gold and teal */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 12px;
+  height: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--desert-sand);
+  border-left: 1px solid rgba(202, 138, 4, 0.1);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #006C35;
-  border-radius: 5px;
+  background: linear-gradient(180deg, var(--saudi-teal) 0%, var(--saudi-gold) 100%);
+  border-radius: 6px;
+  border: 2px solid var(--desert-sand);
+  transition: all 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #005028;
+  background: linear-gradient(180deg, var(--saudi-burgundy) 0%, var(--saudi-gold) 100%);
+  border-color: var(--saudi-gold);
 }
 
-/* Custom utilities */
-@layer utilities {
-  .gradient-saudi {
-    background: linear-gradient(135deg, #006C35 0%, #00A6E0 100%);
-  }
+/* Selection styling */
+::selection {
+  background: var(--saudi-gold);
+  color: white;
+}
+
+::-moz-selection {
+  background: var(--saudi-gold);
+  color: white;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 3px solid var(--saudi-gold);
+  outline-offset: 3px;
 }
